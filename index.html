@@ -1,41 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Efecto ADN</title>
+    <title>Campus Chain - DApp Universitaria</title>
     <meta name="author" content="Javier Arteaga Gonzales">
-    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" >
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;600;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
     <script type="text/javascript" src="app.js" defer></script>
 </head>
 <body>
-    <main class="central">
-    <div class="dna">
-        <div class="ele" style="--i: 0" ></div>
-        <div class="ele" style="--i: 1" ></div>
-        <div class="ele" style="--i: 2" ></div>
-        <div class="ele" style="--i: 3" ></div>
-        <div class="ele" style="--i: 4" ></div>
-        <div class="ele" style="--i: 5" ></div>
-        <div class="ele" style="--i: 6" ></div>
-        <div class="ele" style="--i: 7" ></div>
-        <div class="ele" style="--i: 8" ></div>
-        <div class="ele" style="--i: 9" ></div>
-        <div class="ele" style="--i: 10" ></div>
-        <div class="ele" style="--i: 11" ></div>
-        <div class="ele" style="--i: 12" ></div>
-        <div class="ele" style="--i: 13" ></div>
-        <div class="ele" style="--i: 14" ></div>
-        <div class="ele" style="--i: 15" ></div>
-        <div class="ele" style="--i: 16" ></div>
-        <div class="ele" style="--i: 17" ></div>
-        <div class="ele" style="--i: 18" ></div>
-        <div class="ele" style="--i: 19" ></div>
-    </div>
-    <div>
-    <p><a href="https://github.com/javierarteagagonzales" target="_blank">Javier Arteaga</a></p>
-    </div>
-</main>
+    <header class="hero">
+        <div class="hero__content">
+            <p class="tag">Laboratorio Ethereum · Universidad</p>
+            <h1>Campus Chain: aprende Ethereum con casos reales del ámbito universitario</h1>
+            <p class="subtitle">
+                Simula carteras, transacciones y bloques en un campus digital. Descubre cómo Ethereum impulsa
+                matrículas, certificados y proyectos académicos de forma transparente.
+            </p>
+            <div class="hero__actions">
+                <button class="primary" id="connectWallet">Conectar billetera estudiantil</button>
+                <button class="ghost" id="resetSim">Reiniciar simulación</button>
+            </div>
+        </div>
+        <div class="hero__card">
+            <h2>Identidad universitaria</h2>
+            <div class="wallet">
+                <p class="wallet__label">Dirección</p>
+                <p class="wallet__address" id="walletAddress">0x---- ---- ---- ----</p>
+                <div class="wallet__stats">
+                    <div>
+                        <span>Saldo ETH</span>
+                        <strong id="walletBalance">2.50</strong>
+                    </div>
+                    <div>
+                        <span>Estado</span>
+                        <strong id="walletStatus" class="status">Desconectado</strong>
+                    </div>
+                </div>
+                <p class="wallet__note">La billetera representa tu credencial digital para interactuar con el campus.</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="grid">
+            <article class="card">
+                <h3>¿Qué es Ethereum?</h3>
+                <p>
+                    Ethereum es una red descentralizada que permite ejecutar contratos inteligentes. En un entorno
+                    universitario, esto habilita procesos como matrículas automáticas, emisión de certificados y
+                    seguimiento de becas sin intermediarios.
+                </p>
+                <ul>
+                    <li>Transacciones verificables.</li>
+                    <li>Datos inmutables para expedientes.</li>
+                    <li>Automatización con smart contracts.</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>Red del Campus</h3>
+                <p>La red simula nodos de facultades que validan las operaciones.</p>
+                <div class="network">
+                    <div class="node">Facultad de Ingeniería</div>
+                    <div class="node">Oficina de Registros</div>
+                    <div class="node">Biblioteca Central</div>
+                    <div class="node">Centro de Investigación</div>
+                </div>
+            </article>
+            <article class="card">
+                <h3>Métricas rápidas</h3>
+                <div class="metrics">
+                    <div>
+                        <span>Bloques minados</span>
+                        <strong id="blocksCount">0</strong>
+                    </div>
+                    <div>
+                        <span>Transacciones</span>
+                        <strong id="txCount">0</strong>
+                    </div>
+                    <div>
+                        <span>Gas consumido</span>
+                        <strong id="gasSpent">0.0000</strong>
+                    </div>
+                </div>
+                <p class="muted">El gas representa el costo de operar en Ethereum.</p>
+            </article>
+        </section>
+
+        <section class="lab">
+            <div class="lab__form">
+                <h2>Crear transacción universitaria</h2>
+                <form id="txForm">
+                    <label>
+                        Caso de uso
+                        <select id="txType">
+                            <option value="matricula">Pago de matrícula</option>
+                            <option value="asistencia">Registro de asistencia</option>
+                            <option value="certificado">Emisión de certificado NFT</option>
+                        </select>
+                    </label>
+                    <label>
+                        Monto ETH
+                        <input type="number" id="txAmount" min="0" step="0.01" value="0.15" required>
+                    </label>
+                    <label>
+                        Gas price (Gwei)
+                        <input type="number" id="gasPrice" min="1" step="1" value="24" required>
+                    </label>
+                    <div class="gas-preview">
+                        <div>
+                            <span>Gas limit</span>
+                            <strong id="gasLimit">45000</strong>
+                        </div>
+                        <div>
+                            <span>Fee estimada</span>
+                            <strong id="gasFee">0.0011 ETH</strong>
+                        </div>
+                    </div>
+                    <button class="primary" type="submit">Enviar a la red</button>
+                    <p class="status-line" id="formStatus">Conecta tu billetera para comenzar.</p>
+                </form>
+            </div>
+
+            <div class="lab__log">
+                <h2>Bitácora de transacciones</h2>
+                <div class="log" id="txLog">
+                    <p class="muted">Aquí verás los registros en tiempo real.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="blocks">
+            <h2>Bloques minados en el campus</h2>
+            <div class="blocks__list" id="blocksList">
+                <p class="muted">Aún no se han minado bloques. Envía 3 transacciones para generar el primero.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Diseñado para el aprendizaje de Ethereum en universidades. <a href="https://github.com/javierarteagagonzales" target="_blank">Javier Arteaga</a>
+        </p>
+    </footer>
 </body>
 </html>
